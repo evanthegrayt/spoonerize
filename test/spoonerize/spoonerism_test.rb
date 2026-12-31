@@ -70,6 +70,21 @@ class TestSpoonerism < Test::Unit::TestCase
     assert_equal("teen quest", spoonerism("queen", "test").to_s)
   end
 
+  def test_qu_in_a_consonant_group
+    assert_equal("bid squat", spoonerism("squid", "bat").to_s)
+    assert_equal("fid and squat bish", spoonerism("squid", "and", "bat", "fish", lazy: true, reverse: true).to_s)
+    assert_equal("bequal at", spoonerism("equal", "bat").to_s)
+  end
+
+  def test_q_without_a_following_u
+    assert_equal("b qat", spoonerism("q", "bat").to_s)
+    assert_equal("bi qat", spoonerism("qi", "bat").to_s)
+  end
+
+  def test_final_q_does_not_affect_initial_u
+    assert_equal("bumiaq at", spoonerism("umiaq", "bat").to_s)
+  end
+
   def test_words
     s = spoonerism("the", "ultimate", "spoonerize", "test")
     assert_equal(%w[the ultimate spoonerize test], s.words)
