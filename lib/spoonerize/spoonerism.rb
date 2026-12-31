@@ -187,12 +187,7 @@ module Spoonerize
     ##
     # Returns the consonant group a word contributes to another word.
     def leading_consonants(word) # :nodoc:
-      return "qu" if word.start_with?("qu")
-      return "y" if initial_y_consonant?(word)
-
-      index = word.length.times.find do |letter_index|
-        !CONSONANT_LETTERS.include?(word[letter_index])
-      end
+      index = first_vowel_sound_index(word)
 
       index ? word[0...index] : word
     end
@@ -217,7 +212,7 @@ module Spoonerize
       letter = word[index]
 
       VOWEL_LETTERS.include?(letter) ||
-        (letter == "u" && word[index - 1] != "q") ||
+        (letter == "u" && (index.zero? || word[index - 1] != "q")) ||
         y_vowel_sound_at?(word, index)
     end
 
@@ -234,12 +229,6 @@ module Spoonerize
       else
         CONSONANT_LETTERS.include?(word[index - 1])
       end
-    end
-
-    ##
-    # Initial y is consonant-like by itself or before a vowel sound.
-    def initial_y_consonant?(word) # :nodoc:
-      word == "y" || (word.start_with?("y") && vowel_sound_at?(word, 1))
     end
 
     ##
